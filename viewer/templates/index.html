@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acoustic Scan Image Processing Viewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modal.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">🖼️ Acoustic Scan Image Processing Viewer</h1>
+            <div class="header-controls">
+                <div class="selection-info">
+                    <span id="selection-count">Selected: 0 images</span>
+                    <button id="compare-btn" class="btn btn-primary" disabled>Compare Selected</button>
+                    <button id="clear-selection-btn" class="btn btn-secondary" disabled>Clear</button>
+                </div>
+                <a href="/pipeline" class="btn btn-primary" style="background-color: #27ae60; color: white;">🚀 Pipeline Runner</a>
+                <button id="refresh-btn" class="btn btn-secondary">🔄 Refresh</button>
+                <button id="collapse-all-btn" class="btn btn-secondary">Collapse All</button>
+                <button id="expand-all-btn" class="btn btn-secondary">Expand All</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="all">All Results</button>
+                <button class="tab-btn" data-tab="rope-detection">Rope Detection</button>
+                <button class="tab-btn" data-tab="polar-analysis">Polar Analysis</button>
+                <button class="tab-btn" data-tab="ridge-processing">Ridge Processing</button>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content active" id="tab-all">
+            <div id="sections-container" class="sections-container">
+                <!-- Sections will be dynamically loaded here -->
+                <div class="loading">Loading image processing results...</div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-rope-detection">
+            <div class="sections-container" data-category="rope-detection">
+                <div class="loading">Loading rope detection results...</div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-polar-analysis">
+            <div class="sections-container" data-category="polar-analysis">
+                <div class="loading">Loading polar analysis results...</div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-ridge-processing">
+            <div class="sections-container" data-category="ridge-processing">
+                <div class="loading">Loading ridge processing results...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for single image view -->
+    <div id="image-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <button class="modal-nav modal-prev">‹</button>
+            <button class="modal-nav modal-next">›</button>
+            <div class="modal-image-container">
+                <img id="modal-image" src="" alt="">
+            </div>
+            <div class="modal-info">
+                <h3 id="modal-title"></h3>
+                <p id="modal-description"></p>
+                <div class="modal-metadata">
+                    <span id="modal-dimensions"></span>
+                    <span id="modal-filesize"></span>
+                </div>
+            </div>
+            <div class="modal-zoom-controls">
+                <button id="zoom-in-btn">+</button>
+                <button id="zoom-reset-btn">Reset</button>
+                <button id="zoom-out-btn">−</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for comparison view -->
+    <div id="comparison-modal" class="modal comparison-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content comparison-content">
+            <button class="modal-close">&times;</button>
+            <h2 class="comparison-title">Image Comparison</h2>
+            <div class="comparison-controls">
+                <label>
+                    <input type="checkbox" id="sync-zoom-checkbox" checked>
+                    Synchronized Zoom/Pan
+                </label>
+            </div>
+            <div id="comparison-grid" class="comparison-grid">
+                <!-- Comparison images will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/tabs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/grid.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+</body>
+</html>

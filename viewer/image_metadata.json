@@ -1,0 +1,1506 @@
+{
+  "sections": [
+    {
+      "id": "mussel_rope_steps_streamlined_1767726890",
+      "title": "Rope Detection - Streamlined Pipeline with Angular Reordering",
+      "description": "NEW! Optimized pipeline: raw data \u2192 angular reordering (reunites split features) \u2192 gap filling \u2192 Frangi \u2192 direct tight catenary fitting (50 ropes detected)",
+      "timestamp": "2026-01-06T19:14:50.851000",
+      "script_name": "mussel_rope_steps_streamlined.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_1_0",
+          "filename": "step1.5_angular_reordering.png",
+          "path": "images/step1.5_angular_reordering.png",
+          "thumbnail": "thumbnails/step1.5_angular_reordering_thumb.png",
+          "label": "Step1.5 Angular Reordering",
+          "description": "",
+          "dimensions": [
+            2003,
+            2755
+          ],
+          "filesize": 4941147,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_1",
+          "filename": "step1_raw_polar_data.png",
+          "path": "images/step1_raw_polar_data.png",
+          "thumbnail": "thumbnails/step1_raw_polar_data_thumb.png",
+          "label": "Step1 Raw Polar Data",
+          "description": "",
+          "dimensions": [
+            2026,
+            1598
+          ],
+          "filesize": 2987841,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_2",
+          "filename": "step2_gap_filled.png",
+          "path": "images/step2_gap_filled.png",
+          "thumbnail": "thumbnails/step2_gap_filled_thumb.png",
+          "label": "Step2 Gap Filled",
+          "description": "",
+          "dimensions": [
+            2026,
+            1598
+          ],
+          "filesize": 3316217,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_3",
+          "filename": "step3_frangi_filter.png",
+          "path": "images/step3_frangi_filter.png",
+          "thumbnail": "thumbnails/step3_frangi_filter_thumb.png",
+          "label": "Step3 Frangi Filter",
+          "description": "",
+          "dimensions": [
+            2027,
+            1556
+          ],
+          "filesize": 1581288,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_4",
+          "filename": "step3_frangi_multiscale.png",
+          "path": "images/step3_frangi_multiscale.png",
+          "thumbnail": "thumbnails/step3_frangi_multiscale_thumb.png",
+          "label": "Step3 Frangi Multiscale",
+          "description": "",
+          "dimensions": [
+            2034,
+            1598
+          ],
+          "filesize": 1819106,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_5",
+          "filename": "step4_binary_mask.png",
+          "path": "images/step4_binary_mask.png",
+          "thumbnail": "thumbnails/step4_binary_mask_thumb.png",
+          "label": "Step4 Binary Mask",
+          "description": "",
+          "dimensions": [
+            2027,
+            1556
+          ],
+          "filesize": 230681,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_6",
+          "filename": "step4_binary_thresholds.png",
+          "path": "images/step4_binary_thresholds.png",
+          "thumbnail": "thumbnails/step4_binary_thresholds_thumb.png",
+          "label": "Step4 Binary Thresholds",
+          "description": "",
+          "dimensions": [
+            3582,
+            2988
+          ],
+          "filesize": 798028,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_7",
+          "filename": "step4_frangi_combined.png",
+          "path": "images/step4_frangi_combined.png",
+          "thumbnail": "thumbnails/step4_frangi_combined_thumb.png",
+          "label": "Step4 Frangi Combined",
+          "description": "",
+          "dimensions": [
+            2034,
+            1598
+          ],
+          "filesize": 1450501,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_8",
+          "filename": "step5_final_detection.png",
+          "path": "images/step5_final_detection.png",
+          "thumbnail": "thumbnails/step5_final_detection_thumb.png",
+          "label": "Step5 Final Detection",
+          "description": "",
+          "dimensions": [
+            3839,
+            2685
+          ],
+          "filesize": 5028552,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_9",
+          "filename": "step5_morphological_closing.png",
+          "path": "images/step5_morphological_closing.png",
+          "thumbnail": "thumbnails/step5_morphological_closing_thumb.png",
+          "label": "Step5 Morphological Closing",
+          "description": "",
+          "dimensions": [
+            2480,
+            1405
+          ],
+          "filesize": 225808,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_10",
+          "filename": "step5_thresholding.png",
+          "path": "images/step5_thresholding.png",
+          "thumbnail": "thumbnails/step5_thresholding_thumb.png",
+          "label": "Step5 Thresholding",
+          "description": "",
+          "dimensions": [
+            2508,
+            1405
+          ],
+          "filesize": 1184828,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_11",
+          "filename": "step6_connected_components.png",
+          "path": "images/step6_connected_components.png",
+          "thumbnail": "thumbnails/step6_connected_components_thumb.png",
+          "label": "Step6 Connected Components",
+          "description": "",
+          "dimensions": [
+            3734,
+            2984
+          ],
+          "filesize": 229700,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_1_12",
+          "filename": "step6_final_detection.png",
+          "path": "images/step6_final_detection.png",
+          "thumbnail": "thumbnails/step6_final_detection_thumb.png",
+          "label": "Step6 Final Detection",
+          "description": "",
+          "dimensions": [
+            4094,
+            2685
+          ],
+          "filesize": 4669895,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "mussel_rope_steps_1767721428",
+      "title": "Rope Detection - Step by Step Breakdown (Legacy)",
+      "description": "Individual processing stages: raw data \u2192 gap filling \u2192 Frangi \u2192 threshold \u2192 DBSCAN \u2192 RANSAC \u2192 final detection",
+      "timestamp": "2026-01-06T17:43:48.736000",
+      "script_name": "mussel_rope_steps.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_2_0",
+          "filename": "step7_final_detection.png",
+          "path": "images/step7_final_detection.png",
+          "thumbnail": "thumbnails/step7_final_detection_thumb.png",
+          "label": "Step7 Final Detection",
+          "description": "",
+          "dimensions": [
+            2432,
+            2685
+          ],
+          "filesize": 5333245,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_2_1",
+          "filename": "step7_tight_u_shapes.png",
+          "path": "images/step7_tight_u_shapes.png",
+          "thumbnail": "thumbnails/step7_tight_u_shapes_thumb.png",
+          "label": "Step7 Tight U Shapes",
+          "description": "",
+          "dimensions": [
+            1967,
+            1598
+          ],
+          "filesize": 4779461,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "ridge_optimization_1767720084",
+      "title": "Ridge Detection Optimization",
+      "description": "Parameter optimization: Testing sigma variations (3.5, 4.0, 4.5) and threshold percentiles (96%, 97%, 98%)",
+      "timestamp": "2026-01-06T17:21:24.057000",
+      "script_name": "ridge_optimization.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_0_0",
+          "filename": "opt_step1.5_gap_filled.png",
+          "path": "images/opt_step1.5_gap_filled.png",
+          "thumbnail": "thumbnails/opt_step1.5_gap_filled_thumb.png",
+          "label": "Opt Step1.5 Gap Filled",
+          "description": "",
+          "dimensions": [
+            1844,
+            1525
+          ],
+          "filesize": 2204205,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_1",
+          "filename": "opt_step1_raw_polar_data.png",
+          "path": "images/opt_step1_raw_polar_data.png",
+          "thumbnail": "thumbnails/opt_step1_raw_polar_data_thumb.png",
+          "label": "Opt Step1 Raw Polar Data",
+          "description": "",
+          "dimensions": [
+            1844,
+            1525
+          ],
+          "filesize": 2882003,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_2",
+          "filename": "opt_step3.1_frangi_sigma3.5.png",
+          "path": "images/opt_step3.1_frangi_sigma3.5.png",
+          "thumbnail": "thumbnails/opt_step3.1_frangi_sigma3.5_thumb.png",
+          "label": "Opt Step3.1 Frangi Sigma3.5",
+          "description": "",
+          "dimensions": [
+            1834,
+            1525
+          ],
+          "filesize": 1083195,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_3",
+          "filename": "opt_step3.2_frangi_sigma4.0.png",
+          "path": "images/opt_step3.2_frangi_sigma4.0.png",
+          "thumbnail": "thumbnails/opt_step3.2_frangi_sigma4.0_thumb.png",
+          "label": "Opt Step3.2 Frangi Sigma4.0",
+          "description": "",
+          "dimensions": [
+            1834,
+            1525
+          ],
+          "filesize": 1063386,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_4",
+          "filename": "opt_step3.3_frangi_sigma4.5.png",
+          "path": "images/opt_step3.3_frangi_sigma4.5.png",
+          "thumbnail": "thumbnails/opt_step3.3_frangi_sigma4.5_thumb.png",
+          "label": "Opt Step3.3 Frangi Sigma4.5",
+          "description": "",
+          "dimensions": [
+            1834,
+            1525
+          ],
+          "filesize": 1053199,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_5",
+          "filename": "opt_step4.1.1_binary_sigma3.5_p96.png",
+          "path": "images/opt_step4.1.1_binary_sigma3.5_p96.png",
+          "thumbnail": "thumbnails/opt_step4.1.1_binary_sigma3.5_p96_thumb.png",
+          "label": "Opt Step4.1.1 Binary Sigma3.5 P96",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 253984,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_6",
+          "filename": "opt_step4.1.2_binary_sigma3.5_p97.png",
+          "path": "images/opt_step4.1.2_binary_sigma3.5_p97.png",
+          "thumbnail": "thumbnails/opt_step4.1.2_binary_sigma3.5_p97_thumb.png",
+          "label": "Opt Step4.1.2 Binary Sigma3.5 P97",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 217078,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_7",
+          "filename": "opt_step4.1.3_binary_sigma3.5_p98.png",
+          "path": "images/opt_step4.1.3_binary_sigma3.5_p98.png",
+          "thumbnail": "thumbnails/opt_step4.1.3_binary_sigma3.5_p98_thumb.png",
+          "label": "Opt Step4.1.3 Binary Sigma3.5 P98",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 177268,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_8",
+          "filename": "opt_step4.2.1_binary_sigma4.0_p96.png",
+          "path": "images/opt_step4.2.1_binary_sigma4.0_p96.png",
+          "thumbnail": "thumbnails/opt_step4.2.1_binary_sigma4.0_p96_thumb.png",
+          "label": "Opt Step4.2.1 Binary Sigma4.0 P96",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 238308,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_9",
+          "filename": "opt_step4.2.2_binary_sigma4.0_p97.png",
+          "path": "images/opt_step4.2.2_binary_sigma4.0_p97.png",
+          "thumbnail": "thumbnails/opt_step4.2.2_binary_sigma4.0_p97_thumb.png",
+          "label": "Opt Step4.2.2 Binary Sigma4.0 P97",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 204367,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_10",
+          "filename": "opt_step4.2.3_binary_sigma4.0_p98.png",
+          "path": "images/opt_step4.2.3_binary_sigma4.0_p98.png",
+          "thumbnail": "thumbnails/opt_step4.2.3_binary_sigma4.0_p98_thumb.png",
+          "label": "Opt Step4.2.3 Binary Sigma4.0 P98",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 167433,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_11",
+          "filename": "opt_step4.3.1_binary_sigma4.5_p96.png",
+          "path": "images/opt_step4.3.1_binary_sigma4.5_p96.png",
+          "thumbnail": "thumbnails/opt_step4.3.1_binary_sigma4.5_p96_thumb.png",
+          "label": "Opt Step4.3.1 Binary Sigma4.5 P96",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 223799,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_12",
+          "filename": "opt_step4.3.2_binary_sigma4.5_p97.png",
+          "path": "images/opt_step4.3.2_binary_sigma4.5_p97.png",
+          "thumbnail": "thumbnails/opt_step4.3.2_binary_sigma4.5_p97_thumb.png",
+          "label": "Opt Step4.3.2 Binary Sigma4.5 P97",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 193421,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_0_13",
+          "filename": "opt_step4.3.3_binary_sigma4.5_p98.png",
+          "path": "images/opt_step4.3.3_binary_sigma4.5_p98.png",
+          "thumbnail": "thumbnails/opt_step4.3.3_binary_sigma4.5_p98_thumb.png",
+          "label": "Opt Step4.3.3 Binary Sigma4.5 P98",
+          "description": "",
+          "dimensions": [
+            1967,
+            1563
+          ],
+          "filesize": 157009,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "mussel_rope_detection_1767708927",
+      "title": "Mussel Farm Rope Detection",
+      "description": "Frangi filter + RANSAC catenary fitting - Automated rope detection",
+      "timestamp": "2026-01-06T14:15:27.045000",
+      "script_name": "mussel_rope_detection.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_3_0",
+          "filename": "mussel_rope_detection.png",
+          "path": "images/mussel_rope_detection.png",
+          "thumbnail": "thumbnails/mussel_rope_detection_thumb.png",
+          "label": "Mussel Rope Detection",
+          "description": "",
+          "dimensions": [
+            4292,
+            7655
+          ],
+          "filesize": 9049188,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "polar_with_reference_1767708555",
+      "title": "Polar Data with Radial Reference",
+      "description": "Gap-filled polar data with radial PNG images below for comparison",
+      "timestamp": "2026-01-06T14:09:15.569000",
+      "script_name": "polar_with_reference.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_4_0",
+          "filename": "polar_with_reference.png",
+          "path": "images/polar_with_reference.png",
+          "thumbnail": "thumbnails/polar_with_reference_thumb.png",
+          "label": "Polar With Reference",
+          "description": "",
+          "dimensions": [
+            4171,
+            3216
+          ],
+          "filesize": 8136245,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "polar_gap_filled_rotated_1767708130",
+      "title": "Gap-Filled Polar Data (Rotated View)",
+      "description": "Continuous scan view with blind spot at edge - includes JPG reference",
+      "timestamp": "2026-01-06T14:02:10.694000",
+      "script_name": "polar_gap_filled_rotated.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_5_0",
+          "filename": "polar_gap_filled_rotated.png",
+          "path": "images/polar_gap_filled_rotated.png",
+          "thumbnail": "thumbnails/polar_gap_filled_rotated_thumb.png",
+          "label": "Polar Gap Filled Rotated",
+          "description": "",
+          "dimensions": [
+            4171,
+            3216
+          ],
+          "filesize": 8134729,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "polar_gap_filled_sidebyside_1767706375",
+      "title": "Gap-Filled Polar Data Side-by-Side",
+      "description": "SCAN02 vs SCAN04 after radial interpolation - X: Angle, Y: Range",
+      "timestamp": "2026-01-06T13:32:55.499000",
+      "script_name": "polar_gap_filled_sidebyside.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_6_0",
+          "filename": "polar_gap_filled_sidebyside.png",
+          "path": "images/polar_gap_filled_sidebyside.png",
+          "thumbnail": "thumbnails/polar_gap_filled_sidebyside_thumb.png",
+          "label": "Polar Gap Filled Sidebyside",
+          "description": "",
+          "dimensions": [
+            4203,
+            2193
+          ],
+          "filesize": 8007223,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "polar_gap_filling_1767705457",
+      "title": "Polar Data Gap Filling Comparison",
+      "description": "Radial interpolation gap filling - SCAN02 vs SCAN04 with corrected axes",
+      "timestamp": "2026-01-06T13:17:37.541000",
+      "script_name": "polar_gap_filling.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_7_0",
+          "filename": "polar_gap_filling_comparison.png",
+          "path": "images/polar_gap_filling_comparison.png",
+          "thumbnail": "thumbnails/polar_gap_filling_comparison_thumb.png",
+          "label": "Polar Gap Filling",
+          "description": "",
+          "dimensions": [
+            4114,
+            2755
+          ],
+          "filesize": 7515543,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "polar_data_comparison_1767705210",
+      "title": "Polar Data Comparison: SCAN02 vs SCAN04",
+      "description": "Side-by-side raw polar data comparison (10-20m vs 40-80m)",
+      "timestamp": "2026-01-06T13:13:30.839000",
+      "script_name": "polar_data_comparison.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_8_0",
+          "filename": "polar_data_scan02_vs_scan04.png",
+          "path": "images/polar_data_scan02_vs_scan04.png",
+          "thumbnail": "thumbnails/polar_data_scan02_vs_scan04_thumb.png",
+          "label": "Polar Data Scan02 Vs Scan04",
+          "description": "",
+          "dimensions": [
+            3714,
+            2188
+          ],
+          "filesize": 5979307,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_8_1",
+          "filename": "polar_data_scan02_vs_scan04_analysis.png",
+          "path": "images/polar_data_scan02_vs_scan04_analysis.png",
+          "thumbnail": "thumbnails/polar_data_scan02_vs_scan04_analysis_thumb.png",
+          "label": "Polar Data Scan02 Vs Scan04 Analysis",
+          "description": "",
+          "dimensions": [
+            3823,
+            1662
+          ],
+          "filesize": 396930,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "polar_ridge_1767704740",
+      "title": "Polar Ridge Detection (Raw Data)",
+      "description": "Processing raw sonar NPZ data in native polar coordinates",
+      "timestamp": "2026-01-06T13:05:40.349000",
+      "script_name": "polar_ridge.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_9_0",
+          "filename": "polar_ridge_artifact_filtering.png",
+          "path": "images/polar_ridge_artifact_filtering.png",
+          "thumbnail": "thumbnails/polar_ridge_artifact_filtering_thumb.png",
+          "label": "Polar Ridge Artifact Filtering",
+          "description": "",
+          "dimensions": [
+            3845,
+            2406
+          ],
+          "filesize": 7060600,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_9_1",
+          "filename": "polar_ridge_confidence_comparison.png",
+          "path": "images/polar_ridge_confidence_comparison.png",
+          "thumbnail": "thumbnails/polar_ridge_confidence_comparison_thumb.png",
+          "label": "Polar Ridge Confidence",
+          "description": "",
+          "dimensions": [
+            3845,
+            3193
+          ],
+          "filesize": 2925913,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_9_2",
+          "filename": "polar_ridge_pipeline.png",
+          "path": "images/polar_ridge_pipeline.png",
+          "thumbnail": "thumbnails/polar_ridge_pipeline_thumb.png",
+          "label": "Polar Ridge Pipeline",
+          "description": "",
+          "dimensions": [
+            3845,
+            2500
+          ],
+          "filesize": 4777383,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_9_3",
+          "filename": "polar_ridge_scan02_artifacts.png",
+          "path": "images/polar_ridge_scan02_artifacts.png",
+          "thumbnail": "thumbnails/polar_ridge_scan02_artifacts_thumb.png",
+          "label": "Polar Ridge Scan02 Artifacts",
+          "description": "",
+          "dimensions": [
+            3845,
+            2406
+          ],
+          "filesize": 6598040,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_9_4",
+          "filename": "polar_ridge_scan02_confidence.png",
+          "path": "images/polar_ridge_scan02_confidence.png",
+          "thumbnail": "thumbnails/polar_ridge_scan02_confidence_thumb.png",
+          "label": "Polar Ridge Scan02 Confidence",
+          "description": "",
+          "dimensions": [
+            3845,
+            3193
+          ],
+          "filesize": 2895003,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_9_5",
+          "filename": "polar_ridge_scan02_pipeline.png",
+          "path": "images/polar_ridge_scan02_pipeline.png",
+          "thumbnail": "thumbnails/polar_ridge_scan02_pipeline_thumb.png",
+          "label": "Polar Ridge Scan02 Pipeline",
+          "description": "",
+          "dimensions": [
+            3845,
+            2406
+          ],
+          "filesize": 4626597,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "raw_sonar_1767702705",
+      "title": "Raw Sonar Data Analysis",
+      "description": "NPZ file inspection and polar data statistics",
+      "timestamp": "2026-01-06T12:31:45.258000",
+      "script_name": "raw_sonar.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_10_0",
+          "filename": "raw_sonar_analysis.png",
+          "path": "images/raw_sonar_analysis.png",
+          "thumbnail": "thumbnails/raw_sonar_analysis_thumb.png",
+          "label": "Raw Sonar Analysis",
+          "description": "",
+          "dimensions": [
+            2915,
+            2482
+          ],
+          "filesize": 1810622,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "ridge_artifact_1767702186",
+      "title": "Ridge Artifact Filtering",
+      "description": "Removing radial lines and concentric rings from detected ridges",
+      "timestamp": "2026-01-06T12:23:06.168000",
+      "script_name": "ridge_artifact.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_11_0",
+          "filename": "ridge_artifact_classification.png",
+          "path": "images/ridge_artifact_classification.png",
+          "thumbnail": "thumbnails/ridge_artifact_classification_thumb.png",
+          "label": "Ridge Artifact Classification",
+          "description": "",
+          "dimensions": [
+            3596,
+            2705
+          ],
+          "filesize": 1373534,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_11_1",
+          "filename": "ridge_artifact_filtering_detail.png",
+          "path": "images/ridge_artifact_filtering_detail.png",
+          "thumbnail": "thumbnails/ridge_artifact_filtering_detail_thumb.png",
+          "label": "Ridge Artifact Filtering Detail",
+          "description": "",
+          "dimensions": [
+            2576,
+            1628
+          ],
+          "filesize": 923727,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_11_2",
+          "filename": "ridge_artifact_filtering_thresholds.png",
+          "path": "images/ridge_artifact_filtering_thresholds.png",
+          "thumbnail": "thumbnails/ridge_artifact_filtering_thresholds_thumb.png",
+          "label": "Ridge Artifact Filtering Thresholds",
+          "description": "",
+          "dimensions": [
+            2969,
+            1805
+          ],
+          "filesize": 1114889,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_11_3",
+          "filename": "ridge_artifact_multiconf_comparison.png",
+          "path": "images/ridge_artifact_multiconf_comparison.png",
+          "thumbnail": "thumbnails/ridge_artifact_multiconf_comparison_thumb.png",
+          "label": "Ridge Artifact Multiconf",
+          "description": "",
+          "dimensions": [
+            3582,
+            1805
+          ],
+          "filesize": 1282918,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_11_4",
+          "filename": "ridge_artifact_multiconf_detail.png",
+          "path": "images/ridge_artifact_multiconf_detail.png",
+          "thumbnail": "thumbnails/ridge_artifact_multiconf_detail_thumb.png",
+          "label": "Ridge Artifact Multiconf Detail",
+          "description": "",
+          "dimensions": [
+            3582,
+            1805
+          ],
+          "filesize": 1592470,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_11_5",
+          "filename": "ridge_artifact_threshold_sweep.png",
+          "path": "images/ridge_artifact_threshold_sweep.png",
+          "thumbnail": "thumbnails/ridge_artifact_threshold_sweep_thumb.png",
+          "label": "Ridge Artifact Threshold Sweep",
+          "description": "",
+          "dimensions": [
+            2969,
+            1805
+          ],
+          "filesize": 1196874,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "ridge_tracing_1767701520",
+      "title": "Ridge Tracing with Smoothness Constraints",
+      "description": "Dynamic programming path following with curvature filtering",
+      "timestamp": "2026-01-06T12:12:00.289000",
+      "script_name": "ridge_tracing.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_12_0",
+          "filename": "ridge_tracing_best_results.png",
+          "path": "images/ridge_tracing_best_results.png",
+          "thumbnail": "thumbnails/ridge_tracing_best_results_thumb.png",
+          "label": "Ridge Tracing Best Results",
+          "description": "",
+          "dimensions": [
+            2257,
+            2640
+          ],
+          "filesize": 2514001,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_12_1",
+          "filename": "ridge_tracing_confidence.png",
+          "path": "images/ridge_tracing_confidence.png",
+          "thumbnail": "thumbnails/ridge_tracing_confidence_thumb.png",
+          "label": "Ridge Tracing Confidence",
+          "description": "",
+          "dimensions": [
+            3133,
+            2640
+          ],
+          "filesize": 1676401,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_12_2",
+          "filename": "ridge_tracing_smoothness.png",
+          "path": "images/ridge_tracing_smoothness.png",
+          "thumbnail": "thumbnails/ridge_tracing_smoothness_thumb.png",
+          "label": "Ridge Tracing Smoothness",
+          "description": "",
+          "dimensions": [
+            3412,
+            2640
+          ],
+          "filesize": 1473914,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "frangi_ridge_1767701413",
+      "title": "Frangi Multi-Scale Ridge Detection",
+      "description": "Hessian-based vesselness filtering for tubular structures",
+      "timestamp": "2026-01-06T12:10:13.116000",
+      "script_name": "frangi_ridge.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_13_0",
+          "filename": "frangi_confidence_levels.png",
+          "path": "images/frangi_confidence_levels.png",
+          "thumbnail": "thumbnails/frangi_confidence_levels_thumb.png",
+          "label": "Frangi Confidence Levels",
+          "description": "",
+          "dimensions": [
+            2954,
+            2118
+          ],
+          "filesize": 1807593,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_13_1",
+          "filename": "frangi_detail_confidence.png",
+          "path": "images/frangi_detail_confidence.png",
+          "thumbnail": "thumbnails/frangi_detail_confidence_thumb.png",
+          "label": "Frangi Detail Confidence",
+          "description": "",
+          "dimensions": [
+            2495,
+            2379
+          ],
+          "filesize": 2166429,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_13_2",
+          "filename": "frangi_ridge_filter_comparison.png",
+          "path": "images/frangi_ridge_filter_comparison.png",
+          "thumbnail": "thumbnails/frangi_ridge_filter_comparison_thumb.png",
+          "label": "Frangi Ridge Filter",
+          "description": "",
+          "dimensions": [
+            2785,
+            1987
+          ],
+          "filesize": 4275581,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "radial_interp_clahe_1767701126",
+      "title": "Radial Interpolation + CLAHE",
+      "description": "Adaptive contrast enhancement handling near-field to far-field brightness variation",
+      "timestamp": "2026-01-06T12:05:26.448000",
+      "script_name": "radial_interp_clahe.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_14_0",
+          "filename": "radial_interp_clahe_comparison.png",
+          "path": "images/radial_interp_clahe_comparison.png",
+          "thumbnail": "thumbnails/radial_interp_clahe_comparison_thumb.png",
+          "label": "Radial Interp Clahe",
+          "description": "",
+          "dimensions": [
+            2900,
+            3348
+          ],
+          "filesize": 5074074,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_14_1",
+          "filename": "radial_interp_clahe_detail.png",
+          "path": "images/radial_interp_clahe_detail.png",
+          "thumbnail": "thumbnails/radial_interp_clahe_detail_thumb.png",
+          "label": "Radial Interp Clahe Detail",
+          "description": "",
+          "dimensions": [
+            2454,
+            1074
+          ],
+          "filesize": 1131641,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_14_2",
+          "filename": "radial_interp_clahe_recommended.png",
+          "path": "images/radial_interp_clahe_recommended.png",
+          "thumbnail": "thumbnails/radial_interp_clahe_recommended_thumb.png",
+          "label": "Radial Interp Clahe Recommended",
+          "description": "",
+          "dimensions": [
+            2345,
+            1335
+          ],
+          "filesize": 2194756,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "inpainting_1767700587",
+      "title": "Inpainting Methods Comparison",
+      "description": "Filling black streaks with various techniques",
+      "timestamp": "2026-01-06T11:56:27.013000",
+      "script_name": "inpainting.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_22_0",
+          "filename": "inpainting_comparison_output.png",
+          "path": "images/inpainting_comparison_output.png",
+          "thumbnail": "thumbnails/inpainting_comparison_output_thumb.png",
+          "label": "Inpainting",
+          "description": "",
+          "dimensions": [
+            2320,
+            2685
+          ],
+          "filesize": 3021877,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_22_1",
+          "filename": "inpainting_comparison_output_hires.png",
+          "path": "images/inpainting_comparison_output_hires.png",
+          "thumbnail": "thumbnails/inpainting_comparison_output_hires_thumb.png",
+          "label": "Inpainting   Hires",
+          "description": "",
+          "dimensions": [
+            4641,
+            5370
+          ],
+          "filesize": 10262165,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_22_2",
+          "filename": "inpainting_morph_Morph_Closing_k15.png",
+          "path": "images/inpainting_morph_Morph_Closing_k15.png",
+          "thumbnail": "thumbnails/inpainting_morph_Morph_Closing_k15_thumb.png",
+          "label": "Inpainting Morph Morph Closing K15",
+          "description": "",
+          "dimensions": [
+            3485,
+            3348
+          ],
+          "filesize": 3743530,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_22_3",
+          "filename": "inpainting_morph_Navier-Stokes_r7.png",
+          "path": "images/inpainting_morph_Navier-Stokes_r7.png",
+          "thumbnail": "thumbnails/inpainting_morph_Navier-Stokes_r7_thumb.png",
+          "label": "Inpainting Morph Navier-Stokes R7",
+          "description": "",
+          "dimensions": [
+            3485,
+            3348
+          ],
+          "filesize": 4631548,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_22_4",
+          "filename": "inpainting_morph_Radial_Interpolation.png",
+          "path": "images/inpainting_morph_Radial_Interpolation.png",
+          "thumbnail": "thumbnails/inpainting_morph_Radial_Interpolation_thumb.png",
+          "label": "Inpainting Morph Radial Interpolation",
+          "description": "",
+          "dimensions": [
+            3485,
+            3348
+          ],
+          "filesize": 4526357,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_22_5",
+          "filename": "inpainting_morph_Telea_r7.png",
+          "path": "images/inpainting_morph_Telea_r7.png",
+          "thumbnail": "thumbnails/inpainting_morph_Telea_r7_thumb.png",
+          "label": "Inpainting Morph Telea R7",
+          "description": "",
+          "dimensions": [
+            3485,
+            3348
+          ],
+          "filesize": 4798030,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_22_6",
+          "filename": "inpainting_morph_master_comparison.png",
+          "path": "images/inpainting_morph_master_comparison.png",
+          "thumbnail": "thumbnails/inpainting_morph_master_comparison_thumb.png",
+          "label": "Inpainting Morph Master",
+          "description": "",
+          "dimensions": [
+            3517,
+            2664
+          ],
+          "filesize": 4399306,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "curve_fitting_1767698917",
+      "title": "Curve Fitting Arc Detection",
+      "description": "Spline fitting through clustered ridge fragments",
+      "timestamp": "2026-01-06T11:28:37.071000",
+      "script_name": "curve_fitting.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_15_0",
+          "filename": "curve_fitting_output.png",
+          "path": "images/curve_fitting_output.png",
+          "thumbnail": "thumbnails/curve_fitting_output_thumb.png",
+          "label": "Curve Fitting",
+          "description": "",
+          "dimensions": [
+            2919,
+            2183
+          ],
+          "filesize": 1372945,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_15_1",
+          "filename": "curve_fitting_output_interpolated_overlay.png",
+          "path": "images/curve_fitting_output_interpolated_overlay.png",
+          "thumbnail": "thumbnails/curve_fitting_output_interpolated_overlay_thumb.png",
+          "label": "Curve Fitting  Interpolated Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3914010,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_15_2",
+          "filename": "curve_fitting_output_original_overlay.png",
+          "path": "images/curve_fitting_output_original_overlay.png",
+          "thumbnail": "thumbnails/curve_fitting_output_original_overlay_thumb.png",
+          "label": "Curve Fitting  Original Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3416846,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "ridge_detection_threshold_1767698563",
+      "title": "Ridge Detection - Threshold Comparison",
+      "description": "Testing different percentile thresholds (95-98%)",
+      "timestamp": "2026-01-06T11:22:43.394000",
+      "script_name": "ridge_detection_threshold.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_16_0",
+          "filename": "ridge_detection_threshold_comparison.png",
+          "path": "images/ridge_detection_threshold_comparison.png",
+          "thumbnail": "thumbnails/ridge_detection_threshold_comparison_thumb.png",
+          "label": "Ridge Detection Threshold",
+          "description": "",
+          "dimensions": [
+            3277,
+            2640
+          ],
+          "filesize": 2629795,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_16_1",
+          "filename": "ridge_detection_threshold_comparison_98pct_interpolated.png",
+          "path": "images/ridge_detection_threshold_comparison_98pct_interpolated.png",
+          "thumbnail": "thumbnails/ridge_detection_threshold_comparison_98pct_interpolated_thumb.png",
+          "label": "Ridge Detection Threshold  98Pct Interpolated",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3905614,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_16_2",
+          "filename": "ridge_detection_threshold_comparison_98pct_original.png",
+          "path": "images/ridge_detection_threshold_comparison_98pct_original.png",
+          "thumbnail": "thumbnails/ridge_detection_threshold_comparison_98pct_original_thumb.png",
+          "label": "Ridge Detection Threshold  98Pct Original",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3417869,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "ridge_detection_1767698462",
+      "title": "Ridge Detection - Simple Approach",
+      "description": "Thresholding + Skeletonization",
+      "timestamp": "2026-01-06T11:21:02.163000",
+      "script_name": "ridge_detection.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_17_0",
+          "filename": "ridge_detection_output.png",
+          "path": "images/ridge_detection_output.png",
+          "thumbnail": "thumbnails/ridge_detection_output_thumb.png",
+          "label": "Ridge Detection",
+          "description": "",
+          "dimensions": [
+            2745,
+            2118
+          ],
+          "filesize": 2367941,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_17_1",
+          "filename": "ridge_detection_output_interpolated_overlay.png",
+          "path": "images/ridge_detection_output_interpolated_overlay.png",
+          "thumbnail": "thumbnails/ridge_detection_output_interpolated_overlay_thumb.png",
+          "label": "Ridge Detection  Interpolated Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3856918,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_17_2",
+          "filename": "ridge_detection_output_original_overlay.png",
+          "path": "images/ridge_detection_output_original_overlay.png",
+          "thumbnail": "thumbnails/ridge_detection_output_original_overlay_thumb.png",
+          "label": "Ridge Detection  Original Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3304242,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "arc_segment_1767698355",
+      "title": "Arc Detection via Segment Linking",
+      "description": "Hough lines + segment connection",
+      "timestamp": "2026-01-06T11:19:15.258000",
+      "script_name": "arc_segment.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_18_0",
+          "filename": "arc_segment_linking_output.png",
+          "path": "images/arc_segment_linking_output.png",
+          "thumbnail": "thumbnails/arc_segment_linking_output_thumb.png",
+          "label": "Arc Segment Linking",
+          "description": "",
+          "dimensions": [
+            2820,
+            1581
+          ],
+          "filesize": 1942266,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_18_1",
+          "filename": "arc_segment_linking_output_interpolated_overlay.png",
+          "path": "images/arc_segment_linking_output_interpolated_overlay.png",
+          "thumbnail": "thumbnails/arc_segment_linking_output_interpolated_overlay_thumb.png",
+          "label": "Arc Segment Linking  Interpolated Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 120347,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_18_2",
+          "filename": "arc_segment_linking_output_original_overlay.png",
+          "path": "images/arc_segment_linking_output_original_overlay.png",
+          "thumbnail": "thumbnails/arc_segment_linking_output_original_overlay_thumb.png",
+          "label": "Arc Segment Linking  Original Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 1568667,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "long_arc_1767698198",
+      "title": "Long Arc Detection",
+      "description": "Filtering for continuous long curves (300+ px)",
+      "timestamp": "2026-01-06T11:16:38.538000",
+      "script_name": "long_arc.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_19_0",
+          "filename": "long_arc_detection_output.png",
+          "path": "images/long_arc_detection_output.png",
+          "thumbnail": "thumbnails/long_arc_detection_output_thumb.png",
+          "label": "Long Arc Detection",
+          "description": "",
+          "dimensions": [
+            2906,
+            2407
+          ],
+          "filesize": 1981231,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_19_1",
+          "filename": "long_arc_detection_output_interpolated_overlay.png",
+          "path": "images/long_arc_detection_output_interpolated_overlay.png",
+          "thumbnail": "thumbnails/long_arc_detection_output_interpolated_overlay_thumb.png",
+          "label": "Long Arc Detection  Interpolated Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3951786,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_19_2",
+          "filename": "long_arc_detection_output_original_overlay.png",
+          "path": "images/long_arc_detection_output_original_overlay.png",
+          "thumbnail": "thumbnails/long_arc_detection_output_original_overlay_thumb.png",
+          "label": "Long Arc Detection  Original Overlay",
+          "description": "",
+          "dimensions": [
+            1600,
+            1600
+          ],
+          "filesize": 3478306,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "filter_ranking_1767697234",
+      "title": "Filter Performance Ranking",
+      "description": "Evaluating filters for linear feature enhancement",
+      "timestamp": "2026-01-06T11:00:34.157000",
+      "script_name": "filter_ranking.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_20_0",
+          "filename": "filter_ranking_for_feature.png",
+          "path": "images/filter_ranking_for_feature.png",
+          "thumbnail": "thumbnails/filter_ranking_for_feature_thumb.png",
+          "label": "Filter Ranking For Feature",
+          "description": "",
+          "dimensions": [
+            2333,
+            2021
+          ],
+          "filesize": 3021454,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "linear_feature_1767697126",
+      "title": "Linear Feature Analysis",
+      "description": "Analyzing bottom-right region characteristics",
+      "timestamp": "2026-01-06T10:58:46.549000",
+      "script_name": "linear_feature.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_21_0",
+          "filename": "linear_feature_analysis.png",
+          "path": "images/linear_feature_analysis.png",
+          "thumbnail": "thumbnails/linear_feature_analysis_thumb.png",
+          "label": "Linear Feature Analysis",
+          "description": "",
+          "dimensions": [
+            2265,
+            1623
+          ],
+          "filesize": 1785950,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "filter_comparison_1767696132",
+      "title": "Filter Effects Comparison",
+      "description": "Contrast enhancement, noise reduction, morphological filters",
+      "timestamp": "2026-01-06T10:42:12.284000",
+      "script_name": "filter_comparison.py",
+      "collapsed": false,
+      "images": [
+        {
+          "id": "img_23_0",
+          "filename": "filter_comparison_output.png",
+          "path": "images/filter_comparison_output.png",
+          "thumbnail": "thumbnails/filter_comparison_output_thumb.png",
+          "label": "Filter",
+          "description": "",
+          "dimensions": [
+            2906,
+            2685
+          ],
+          "filesize": 3666350,
+          "filters_applied": [],
+          "metadata": {}
+        },
+        {
+          "id": "img_23_1",
+          "filename": "filter_comparison_output_hires.png",
+          "path": "images/filter_comparison_output_hires.png",
+          "thumbnail": "thumbnails/filter_comparison_output_hires_thumb.png",
+          "label": "Filter   Hires",
+          "description": "",
+          "dimensions": [
+            5813,
+            5370
+          ],
+          "filesize": 12901744,
+          "filters_applied": [],
+          "metadata": {}
+        }
+      ]
+    }
+  ],
+  "last_updated": "2026-01-07T09:49:36.603155",
+  "total_images": 84
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Runner - Mussel Rope Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pipeline.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="pipeline-title">Mussel Rope Detection - Interactive Pipeline</h1>
+            <div class="header-controls">
+                <button id="theme-toggle" class="btn btn-secondary" title="Toggle Light/Dark Mode">
+                    <span class="theme-icon">☀️</span>
+                </button>
+                <button id="new-run-btn" class="btn btn-primary">+ New Run</button>
+                <a href="/" class="btn btn-secondary">Back to Gallery</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Data Source Selection -->
+    <div class="data-source-selector">
+        <label for="data-source-select">Select Data Source:</label>
+        <select id="data-source-select" class="data-select">
+            <option value="">Loading...</option>
+        </select>
+    </div>
+
+    <!-- Run Tabs -->
+    <div class="run-tabs-container">
+        <div class="run-tabs" id="run-tabs">
+            <!-- Tabs will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Main Pipeline View -->
+    <main class="pipeline-main">
+        <div class="pipeline-content" id="pipeline-content">
+            <div class="empty-state">
+                <p>Select a data source and click "New Run" to start</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pipeline Steps Template (hidden, cloned for each run) -->
+    <template id="pipeline-steps-template">
+        <div class="pipeline-steps">
+            <!-- Step 1: Raw Data -->
+            <div class="pipeline-step" data-step="1">
+                <h3 class="step-title">Step 1: Raw Polar Data</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 1.5: Angular Reordering -->
+            <div class="pipeline-step" data-step="1.5">
+                <h3 class="step-title">Step 1.5: Angular Reordering</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-params">
+                    <label>
+                        <input type="checkbox" class="param-input" data-param="auto_detect_blind_spot" checked>
+                        Auto-detect blind spot
+                    </label>
+
+                    <label style="display: block; margin: 10px 0;">
+                        <strong>Blind Start (deg):</strong>
+                        <input type="number" class="param-input" data-param="blind_start_deg" min="0" max="360" value="260" style="width: 80px;">
+                    </label>
+
+                    <label style="display: block; margin: 10px 0;">
+                        <strong>Blind End (deg):</strong>
+                        <input type="number" class="param-input" data-param="blind_end_deg" min="0" max="360" value="320" style="width: 80px;">
+                    </label>
+
+                    <details style="margin-top: 15px;">
+                        <summary style="cursor: pointer; color: #06ffa5; margin-bottom: 10px;">▸ Advanced Settings</summary>
+                        <div style="padding-left: 15px; border-left: 2px solid #444; margin-top: 10px;">
+                            <div style="background: #2d2d2d; padding: 10px; border-radius: 4px; margin-bottom: 10px;">
+                                <strong style="color: #06ffa5;">AXIS REFERENCE:</strong><br>
+                                <span style="color: #00b4d8;">• Data shape: [1250 ranges, 720 angles]</span><br>
+                                <span style="color: #00b4d8;">• X-axis (horizontal) = Angles (0-360°) - axis 1</span><br>
+                                <span style="color: #00b4d8;">• Y-axis (vertical) = Ranges (40-80m) - axis 0</span>
+                            </div>
+
+                            <label style="display: block; margin: 10px 0;">
+                                <strong>Reorder Axis:</strong>
+                                <select class="param-input" data-param="reorder_axis">
+                                    <option value="1" selected>X-axis (Angles/Horizontal) - axis 1</option>
+                                    <option value="0">Y-axis (Ranges/Vertical) - axis 0</option>
+                                </select>
+                            </label>
+
+                            <fieldset style="border: 1px solid #444; padding: 10px; margin: 10px 0;">
+                                <legend style="color: #06ffa5;">Y-axis (Range) Controls</legend>
+                                <label>
+                                    Range Start (m):
+                                    <input type="number" class="param-input" data-param="range_start" min="40" max="80" value="40" step="0.1">
+                                </label>
+                                <label>
+                                    Range End (m):
+                                    <input type="number" class="param-input" data-param="range_end" min="40" max="80" value="80" step="0.1">
+                                </label>
+                            </fieldset>
+                        </div>
+                    </details>
+                </div>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 2: Gap Filling -->
+            <div class="pipeline-step" data-step="2">
+                <h3 class="step-title">Step 2: Gap Filling</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 3: Multi-Scale Frangi Filter -->
+            <div class="pipeline-step" data-step="3">
+                <h3 class="step-title">Step 3: Multi-Scale Frangi Ridge Filter</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-params">
+                    <label style="display: block; margin: 10px 0;">
+                        Min Sigma (finest scale):
+                        <input type="number" class="param-input" data-param="sigma_min" min="0.5" max="5" step="0.5" value="1.5">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Smallest rope width to detect (pixels)</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        Max Sigma (coarsest scale):
+                        <input type="number" class="param-input" data-param="sigma_max" min="1" max="10" step="0.5" value="3.0">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Largest rope width to detect (pixels)</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        Sigma Step:
+                        <input type="number" class="param-input" data-param="sigma_step" min="0.25" max="1" step="0.25" value="0.5">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Interval between scales (0.5 = compute at 1.5, 2.0, 2.5, etc.)</span>
+                </div>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 4: Multi-Scale Binary Threshold -->
+            <div class="pipeline-step" data-step="4">
+                <h3 class="step-title">Step 4: Multi-Scale Binary Threshold</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-params">
+                    <label>
+                        Threshold Percentile:
+                        <select class="param-input" data-param="percentile">
+                            <option value="90">90th (Very permissive)</option>
+                            <option value="91">91st</option>
+                            <option value="92">92nd</option>
+                            <option value="93">93rd</option>
+                            <option value="94" selected>94th</option>
+                            <option value="95">95th (Less aggressive)</option>
+                            <option value="95.5">95.5th</option>
+                            <option value="96">96th (Moderate)</option>
+                            <option value="96.5">96.5th</option>
+                            <option value="97">97th (Balanced)</option>
+                            <option value="97.5">97.5th</option>
+                            <option value="98">98th (More aggressive)</option>
+                            <option value="98.5">98.5th</option>
+                            <option value="99">99th (Very aggressive)</option>
+                            <option value="99.5">99.5th (Extreme)</option>
+                        </select>
+                    </label>
+
+                    <div class="dark-section" style="margin-top: 20px; padding: 15px; border-radius: 4px;">
+                        <strong style="color: #06ffa5; display: block; margin-bottom: 10px;">Select Scales to Merge:</strong>
+                        <div id="scale-selection-container">
+                            <p style="color: #888; font-style: italic;">Run Step 3 first to see available scales</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 5: Isotropic Dilation -->
+            <div class="pipeline-step" data-step="5">
+                <h3 class="step-title">Step 5: Isotropic Dilation</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-params">
+                    <label>
+                        Dilation Radius:
+                        <input type="number" class="param-input" data-param="dilation_radius" min="0.25" max="20" step="0.25" value="2.25">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Disk kernel radius to bridge gaps (0.25 pixel precision)</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        <input type="checkbox" class="param-input" data-param="use_opening">
+                        Apply opening first
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Remove small noise before dilation</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        Opening Radius:
+                        <input type="number" class="param-input" data-param="opening_radius" min="0.25" max="10" step="0.25" value="2">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Small kernel to remove isolated pixels (0.25 pixel precision)</span>
+                </div>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 6: Blob Filtering -->
+            <div class="pipeline-step" data-step="6">
+                <h3 class="step-title">Step 6: Length-Based Blob Removal</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-params">
+                    <label>
+                        Filter Method:
+                        <select class="param-input" data-param="filter_method">
+                            <option value="area">Area (total pixels)</option>
+                            <option value="major_axis">Major Axis Length (longest dimension)</option>
+                            <option value="minor_axis" selected>Minor Axis Length (shortest dimension)</option>
+                            <option value="perimeter">Perimeter (boundary length)</option>
+                            <option value="eccentricity">Eccentricity (elongation: 0=circle, 1=line)</option>
+                            <option value="solidity">Solidity (convex hull fill ratio)</option>
+                            <option value="extent">Extent (bounding box fill ratio)</option>
+                        </select>
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Which property to use for filtering and sorting</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        Keep Top N:
+                        <input type="number" class="param-input" data-param="keep_top_n" min="1" max="10" value="1">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Number of largest blobs to keep</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        Min Size Threshold:
+                        <input type="number" class="param-input" data-param="min_size" min="0" max="10000" step="10" value="50">
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">
+                        For area/axes/perimeter: min pixels/length. For eccentricity/solidity/extent: scaled 0-1000 (500 = 0.5)
+                    </span>
+                </div>
+                <div class="step-stats"></div>
+            </div>
+
+            <!-- Step 7: Catenary Curve Fitting -->
+            <div class="pipeline-step" data-step="7">
+                <h3 class="step-title">Step 7: Catenary Curve Fitting</h3>
+                <div class="step-image-container">
+                    <div class="image-placeholder">
+                        <p>Click "Run up to here" to generate</p>
+                    </div>
+                </div>
+                <button class="btn-run-step">Run up to here</button>
+                <div class="step-params">
+                    <label style="display: block; margin: 10px 0;">
+                        <input type="checkbox" class="param-input" data-param="skeletonize" checked>
+                        Skeletonize to 1-pixel centerline
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Reduces thick rope to thin centerline for accurate fitting</span>
+
+                    <label style="display: block; margin: 10px 0;">
+                        <input type="checkbox" class="param-input" data-param="use_ransac" checked>
+                        Use RANSAC (robust to outliers)
+                    </label>
+                    <span class="param-hint" style="display: block; margin: 5px 0;">Random Sample Consensus - ignores noise points</span>
+
+                    <details style="margin-top: 15px;">
+                        <summary style="cursor: pointer; color: #06ffa5; margin-bottom: 10px;">▸ RANSAC Settings</summary>
+                        <div style="padding-left: 15px; border-left: 2px solid #444; margin-top: 10px;">
+                            <label style="display: block; margin: 10px 0;">
+                                Residual Threshold:
+                                <input type="number" class="param-input" data-param="ransac_residual" min="1" max="50" step="1" value="10">
+                            </label>
+                            <span class="param-hint" style="display: block; margin: 5px 0;">Max distance (pixels) for point to be considered inlier</span>
+
+                            <label style="display: block; margin: 10px 0;">
+                                Max Trials:
+                                <input type="number" class="param-input" data-param="ransac_trials" min="100" max="5000" step="100" value="1000">
+                            </label>
+                            <span class="param-hint" style="display: block; margin: 5px 0;">Number of RANSAC iterations</span>
+
+                            <label style="display: block; margin: 10px 0;">
+                                Min Samples:
+                                <input type="number" class="param-input" data-param="ransac_min_samples" min="10" max="100" step="10" value="50">
+                            </label>
+                            <span class="param-hint" style="display: block; margin: 5px 0;">Minimum points needed for valid fit</span>
+                        </div>
+                    </details>
+
+                    <details style="margin-top: 15px;">
+                        <summary style="cursor: pointer; color: #06ffa5; margin-bottom: 10px;">▸ Initial Guess Parameters</summary>
+                        <div style="padding-left: 15px; border-left: 2px solid #444; margin-top: 10px;">
+                            <span class="param-hint" style="display: block; margin: 5px 0; color: #888;">Auto-computed if left blank (recommended)</span>
+
+                            <label style="display: block; margin: 10px 0;">
+                                Initial a (slack/tension):
+                                <input type="number" class="param-input" data-param="init_a" min="1" max="1000" step="10" value="" placeholder="auto">
+                            </label>
+
+                            <label style="display: block; margin: 10px 0;">
+                                Initial x_center:
+                                <input type="number" class="param-input" data-param="init_xc" min="0" max="1000" step="10" value="" placeholder="auto">
+                            </label>
+
+                            <label style="display: block; margin: 10px 0;">
+                                Initial y_center:
+                                <input type="number" class="param-input" data-param="init_yc" min="0" max="2000" step="10" value="" placeholder="auto">
+                            </label>
+                        </div>
+                    </details>
+                </div>
+                <div class="step-stats"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Loading Indicator -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Processing pipeline step...</p>
+    </div>
+
+    <!-- Image Modal/Lightbox -->
+    <div id="image-modal" class="image-modal">
+        <span class="image-modal-close">&times;</span>
+        <img id="modal-image" src="" alt="Enlarged view">
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/pipeline.js') }}"></script>
+</body>
+</html>

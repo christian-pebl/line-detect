@@ -1,0 +1,16 @@
+{
+  "scan_index": 0,
+  "start_mm": 0,
+  "length_mm": 5000,
+  "max_range_mm": 5000,
+  "rate_hz": 20.0,
+  "num_results": 1200,
+  "pulse_length_pc": 0.18,
+  "gain_index": -1,
+  "timestamp": "20251007_151709",
+  "num_pings": 2400,
+  "image_file": "scan00_snapshot00_20251007_151709.jpg",
+  "image_size_px": 1600,
+  "angle_resolution_deg": 0.5,
+  "raw_data_file": "scan00_snapshot00_20251007_151709_raw.npz"
+}

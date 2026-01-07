@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Compact UI</title>
+    <style>
+        body { background: #1a1a1a; color: #fff; font-family: sans-serif; padding: 20px; }
+        .step-params { background: #2d2d2d; padding: 15px; border-radius: 4px; max-width: 600px; }
+        label { display: block; margin: 10px 0; color: #ccc; }
+        input[type="number"] { width: 80px; padding: 5px; }
+        input[type="checkbox"] { margin-right: 5px; }
+        strong { color: #fff; }
+        details { margin-top: 15px; }
+        summary {
+            cursor: pointer;
+            color: #06ffa5;
+            margin-bottom: 10px;
+            user-select: none;
+        }
+        summary:hover { color: #08ffb5; }
+        .advanced-content {
+            padding-left: 15px;
+            border-left: 2px solid #444;
+            margin-top: 10px;
+        }
+        .axis-reference {
+            background: #2d2d2d;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        fieldset {
+            border: 1px solid #444;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        legend { color: #06ffa5; }
+    </style>
+</head>
+<body>
+    <h2>Step 1.5: Angular Reordering - Compact UI Test</h2>
+
+    <div class="step-params">
+        <label>
+            <input type="checkbox" checked>
+            Auto-detect blind spot
+        </label>
+
+        <label style="display: block; margin: 10px 0;">
+            <strong>Blind Start (deg):</strong>
+            <input type="number" min="0" max="360" value="260" style="width: 80px;">
+        </label>
+
+        <label style="display: block; margin: 10px 0;">
+            <strong>Blind End (deg):</strong>
+            <input type="number" min="0" max="360" value="320" style="width: 80px;">
+        </label>
+
+        <details style="margin-top: 15px;">
+            <summary style="cursor: pointer; color: #06ffa5; margin-bottom: 10px;">▸ Advanced Settings</summary>
+            <div class="advanced-content">
+                <div class="axis-reference">
+                    <strong style="color: #06ffa5;">AXIS REFERENCE:</strong><br>
+                    <span style="color: #00b4d8;">• Data shape: [1250 ranges, 720 angles]</span><br>
+                    <span style="color: #00b4d8;">• X-axis (horizontal) = Angles (0-360°) - axis 1</span><br>
+                    <span style="color: #00b4d8;">• Y-axis (vertical) = Ranges (40-80m) - axis 0</span>
+                </div>
+
+                <label style="display: block; margin: 10px 0;">
+                    <strong>Reorder Axis:</strong>
+                    <select>
+                        <option value="1" selected>X-axis (Angles/Horizontal) - axis 1</option>
+                        <option value="0">Y-axis (Ranges/Vertical) - axis 0</option>
+                    </select>
+                </label>
+
+                <fieldset>
+                    <legend>Y-axis (Range) Controls</legend>
+                    <label>
+                        Range Start (m):
+                        <input type="number" min="40" max="80" value="40" step="0.1">
+                    </label>
+                    <label>
+                        Range End (m):
+                        <input type="number" min="40" max="80" value="80" step="0.1">
+                    </label>
+                </fieldset>
+            </div>
+        </details>
+    </div>
+
+    <p style="margin-top: 20px; color: #06ffa5;">
+        ✓ Essential controls visible by default<br>
+        ✓ Advanced settings hidden in collapsible section<br>
+        ✓ Click "Advanced Settings" to expand
+    </p>
+</body>
+</html>
